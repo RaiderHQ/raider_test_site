@@ -72,6 +72,26 @@ test('a customer fills the cart, changes it and keeps it after logging in', asyn
   await expect(page.getByRole('heading', { name: 'Your cart is empty' })).toBeVisible();
 });
 
+test('adding to the cart from a category keeps the customer in that category', async ({ page }) => {
+  await page.goto('/?category=Hair%20Care');
+  await page.locator("//button[@title='Add to Cart']").first().click();
+  await expect(page.locator('.cart-link')).toHaveText('Cart: 1 item(s)');
+  await expect(page).toHaveURL('/?category=Hair%20Care');
+  await expect(page.getByRole('heading', { name: 'Hair Care' })).toBeVisible();
+});
+
+for (const address of ['https://example.com', '//example.com', '/\\example.com']) {
+  test(`adding to the cart with ${address} in the form ends on the shop's home page`, async ({ page, baseURL }) => {
+    // Nothing really leaves the machine, even while the shop still sends people away
+    await page.route(/example\.com/, (route) => route.fulfill({ body: 'another site' }));
+    await page.goto('/product/1');
+    await page.locator('input[name="from"]').evaluate((input, value) => { /** @type {HTMLInputElement} */ (input).value = value; }, address);
+    await page.getByRole('button', { name: 'Add to Cart' }).click();
+    await expect(page).toHaveURL(`${baseURL}/`);
+    await expect(page.locator('.cart-link')).toHaveText('Cart: 1 item(s)');
+  });
+}
+
 test('every link in the menu opens a category with products', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('.nav-list a');
