@@ -51,6 +51,18 @@ node server.js
 
 The site runs on `http://localhost:3000` by default. Set the `PORT` environment variable to change it.
 
+## Check a change
+
+```bash
+npm ci
+npm run lint       # JavaScript, CSS and the HTML of every page
+npm run typecheck
+npm test           # unit and integration tests
+npm run test:e2e   # in Google Chrome
+```
+
+Other Raider projects log in here in their own tests, so don't change ids, texts, titles or addresses.
+
 ## Deploy to Render
 
 This project includes a `render.yaml` blueprint for one-click deployment:
