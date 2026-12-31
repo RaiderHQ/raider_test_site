@@ -1,0 +1,25 @@
+{
+  "public/css/style.css": {
+    "alpha-value-notation": {
+      "count": 10
+    },
+    "color-function-alias-notation": {
+      "count": 10
+    },
+    "color-function-notation": {
+      "count": 10
+    },
+    "declaration-block-single-line-max-declarations": {
+      "count": 69
+    },
+    "media-feature-range-notation": {
+      "count": 1
+    },
+    "no-descending-specificity": {
+      "count": 5
+    },
+    "rule-empty-line-before": {
+      "count": 4
+    }
+  }
+}

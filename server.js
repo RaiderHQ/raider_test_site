@@ -165,6 +165,11 @@ app.use((req, res) => {
   res.status(404).render('404');
 });
 
-app.listen(PORT, () => {
-  console.log(`Raider Test Site running on http://localhost:${PORT}`);
-});
+// Tests load this file and pick a free port themselves
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Raider Test Site running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

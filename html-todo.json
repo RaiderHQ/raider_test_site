@@ -1,0 +1,5 @@
+[
+  "views/partials/header.ejs no-raw-characters",
+  "views/login.ejs autocomplete-password",
+  "views/register.ejs autocomplete-password"
+]
