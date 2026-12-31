@@ -143,7 +143,8 @@ app.post('/cart/add', (req, res) => {
     req.session.cart.push({ id: product.id, name: product.name, price: product.price, quantity });
   }
 
-  const from = body.from || '/';
+  // Only back to a page of the shop: one slash, and no second slash or backslash, which lead to another site
+  const from = typeof body.from === 'string' && /^\/(?![/\\])/.test(body.from) ? body.from : '/';
   res.redirect(from);
 });
 

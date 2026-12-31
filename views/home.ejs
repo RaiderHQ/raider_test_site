@@ -18,7 +18,7 @@
       <form method="POST" action="/cart/add">
         <input type="hidden" name="product_id" value="<%= product.id %>">
         <input type="hidden" name="quantity" value="1">
-        <input type="hidden" name="from" value="/">
+        <input type="hidden" name="from" value="<%= category ? `/?category=${encodeURIComponent(category)}` : '/' %>">
         <button type="submit" class="add-to-cart-btn" title="Add to Cart">Add to Cart</button>
       </form>
     </div>
